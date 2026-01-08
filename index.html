@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuana’ya Özür Sitesi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffc0cb; /* Açık pembe arka plan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1;
+            position: relative;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 36px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #555;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #e91e63;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button:hover {
+            background: #d81b60;
+        }
+
+        .love-message {
+            font-size: 48px;
+            color: #e91e63;
+            display: none;
+            margin-top: 20px;
+            animation: pop 0.5s ease forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .heart {
+            position: absolute;
+            color: #e91e63;
+            font-size: 24px;
+            animation: float 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tuana, Özür Dilerim 😔</h1>
+        <p>Tuana, seni üzdüğüm için çok üzgünüm. Lütfen beni affet.</p>
+        <button onclick="affet()">Affet</button>
+        <div class="love-message" id="loveMessage">Tuana, SENİ ÇOK SEVİYORUM 💖</div>
+    </div>
+
+    <script>
+        // Affet butonuna basınca mesajı göster
+        function affet() {
+            document.getElementById('loveMessage').style.display = 'block';
+        }
+
+        // Kalp yağmuru
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '💖';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (20 + Math.random() * 40) + 'px'; // Daha büyük kalpler
+            heart.style.animationDuration = (2 + Math.random() * 3) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+
+        // Daha yoğun kalp yağışı
+        setInterval(createHeart, 100); // Öncekinden 2 kat hızlı
+    </script>
+</body>
+</html>
